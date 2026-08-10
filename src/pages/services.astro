@@ -159,6 +159,46 @@ const serviceSchema = [
   <Availability />
 
   <Section
+    id="service-area"
+    labelledBy="service-area-title"
+    background="midnight"
+    borderTop
+    borderBottom
+  >
+    <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
+      <div>
+        <Eyebrow text="How we work" />
+
+        <h2
+          id="service-area-title"
+          class="max-w-3xl font-display text-4xl font-medium
+                 tracking-[-0.04em] text-text
+                 sm:text-5xl lg:text-6xl"
+        >
+          Local when it helps.{" "}
+          <span class="text-text-muted"> Remote when it makes sense. </span>
+        </h2>
+      </div>
+
+      <div class="lg:pt-8">
+        <p class="max-w-2xl text-lg leading-8 text-text-muted">
+          Triangulated Studio is based in west-central Indiana and works with
+          businesses in Terre Haute, Brazil, Vigo County, Clay County, and
+          beyond. Local clients can meet in person for discovery, planning, or
+          project discussions, while the full design and development process can
+          also be handled remotely.
+        </p>
+
+        <p class="mt-5 max-w-2xl leading-7 text-text-muted">
+          Whether we are sitting down locally or working across distance, the
+          process stays focused on clear communication, defined goals, and a
+          maintainable final product.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section
     id="services-cta"
     labelledBy="services-cta-title"
     background="surface"
@@ -174,7 +214,7 @@ const serviceSchema = [
                  tracking-[-0.04em] text-text
                  sm:text-5xl lg:text-6xl"
         >
-          Start with the goal.
+          Start with the goal.{" "}
           <span class="text-text-muted">
             We can define the right scope together.
           </span>

@@ -7,6 +7,7 @@ const screenshotRoot = "/src/assets/projects/quality-landscape/";
 export const qualityLandscapeProject: ProjectDetail = {
   slug: "quality-landscape-and-leisure",
   title: "Quality Landscape & Leisure",
+  seoTitle: "Quality Landscape & Leisure Website Project",
   category: "Landscaping and outdoor-living website",
   description:
     "A local-service website focused on explaining landscaping services, presenting completed work, strengthening search visibility, and generating qualified inquiries.",

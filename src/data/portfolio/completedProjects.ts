@@ -56,7 +56,6 @@ export const completedProjects: CompletedProject[] = [
 
     role: "Designer & Developer",
     attribution: "Designed and developed independently.",
-    employer: "Triangulated Studio",
 
     year: 2026,
 

@@ -7,6 +7,7 @@ const screenshotRoot = "/src/assets/projects/monarch-media/";
 export const monarchMediaProject: ProjectDetail = {
   slug: "monarch-media",
   title: "Monarch Media",
+  seoTitle: "Monarch Media Website & Admin Platform",
   category: "Digital studio website and administrative platform",
   description:
     "A performance-focused Astro website supported by a custom .NET and PostgreSQL backend for managing projects, team members, images, and administrative users.",

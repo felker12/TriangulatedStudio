@@ -7,6 +7,7 @@ const screenshotRoot = "/src/assets/projects/engine/";
 export const rpgEngineProject: ProjectDetail = {
   slug: "rpg-engine",
   title: "Modular 2D RPG Engine",
+  seoTitle: "Custom C# & MonoGame RPG Engine",
   category: "Game engine architecture",
   description:
     "A custom 2D RPG engine built with C#, MonoGame, XML, and xUnit, focused on modular systems for rendering, input, animation, combat, persistence, and content editing.",

@@ -50,6 +50,7 @@ export interface ProjectLink {
 export interface ProjectDetail {
   slug: string;
   title: string;
+  seoTitle?: string;
   category: string;
   description: string;
 

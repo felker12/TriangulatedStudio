@@ -7,6 +7,7 @@ const screenshotRoot = "/src/assets/projects/southard-homes/";
 export const southardHomesProject: ProjectDetail = {
   slug: "southard-homes",
   title: "Southard Homes",
+  seoTitle: "Southard Homes Website Development Project",
   category: "Residential construction website",
   description:
     "A responsive real-estate and construction website designed to showcase available homes, communicate craftsmanship, and make property discovery straightforward.",

@@ -7,6 +7,7 @@ const screenshotRoot = "/src/assets/projects/timepunch/";
 export const timePunchProject: ProjectDetail = {
   slug: "timepunch",
   title: "TimePunch",
+  seoTitle: "TimePunch Full-Stack Timekeeping Application",
   category: "Full-stack business application",
   description:
     "A full-stack timekeeping application focused on secure authentication, shift tracking, administrative workflows, and maintainable service architecture.",

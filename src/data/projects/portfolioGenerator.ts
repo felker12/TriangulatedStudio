@@ -7,6 +7,7 @@ const screenshotRoot = "/src/assets/projects/portfolio-generator/";
 export const portfolioGeneratorProject: ProjectDetail = {
   slug: "portfolio-generator",
   title: "Portfolio Generator",
+  seoTitle: "Portfolio Generator Full-Stack Application",
   category: "Full-stack automation platform",
   description:
     "A full-stack application that converts structured Microsoft Word resumes into responsive portfolio websites.",
