@@ -61,7 +61,7 @@ export const rpgEngineProject: ProjectDetail = {
       alt: "2D RPG engine action bar page",
     },
     {
-      src: `${screenshotRoot}skillspage.png`,
+      src: `${screenshotRoot}skillsPage.png`,
       width: 1920,
       height: 1080,
       alt: "2D RPG engine skills page",
