@@ -20,6 +20,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.6",
     "astro-icon": "^1.1.5",
+    "astro-seo": "^1.1.0",
     "tailwindcss": "^4.3.3"
   },
   "description": "```sh npm create astro@latest -- --template minimal ```",

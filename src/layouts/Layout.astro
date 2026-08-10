@@ -1,4 +1,6 @@
 ---
+import { SEO } from "astro-seo";
+
 import "@styles/global.css";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
@@ -16,17 +18,18 @@ interface Props {
 
 const {
   title,
-  description = "Triangulated Studio creates thoughtful websites, visual identities, and digital experiences for growing businesses.",
+  description = "Triangulated Studio provides web design, website development, branding, and custom software for businesses in Terre Haute, Indiana and beyond.",
   image = "/opengraph.jpg",
   imageAlt = "Triangulated Studio",
   noIndex = false,
 } = Astro.props;
 
 const siteName = "Triangulated Studio";
-const displayTitle = title ? `${title} | ${siteName}` : siteName;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL(image, Astro.site);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const socialImage = new URL(image, Astro.site).href;
+
+const socialTitle = title ? `${title} | ${siteName}` : siteName;
 ---
 
 <!doctype html>
@@ -36,28 +39,39 @@ const socialImage = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{displayTitle}</title>
-    <meta name="description" content={description} />
-
-    <link rel="canonical" href={canonicalUrl} />
+    <SEO
+      title={title}
+      titleTemplate={`%s | ${siteName}`}
+      titleDefault={siteName}
+      description={description}
+      canonical={canonicalUrl}
+      noindex={noIndex}
+      nofollow={noIndex}
+      openGraph={{
+        basic: {
+          title: socialTitle,
+          type: "website",
+          image: socialImage,
+          url: canonicalUrl,
+        },
+        optional: {
+          description,
+          siteName,
+        },
+        image: {
+          alt: imageAlt,
+        },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        title: socialTitle,
+        description,
+        image: socialImage,
+        imageAlt,
+      }}
+    />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteName} />
-    <meta property="og:title" content={displayTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={imageAlt} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={displayTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content={imageAlt} />
   </head>
 
   <body class="min-h-svh bg-void text-text antialiased">
