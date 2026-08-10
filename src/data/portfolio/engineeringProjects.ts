@@ -17,7 +17,7 @@ export const engineeringProjects: EngineeringProject[] = [
     type: "personal",
     status: "In development",
     technologies: [".NET Aspire", "ASP.NET Core", "React", "C#"],
-    href: "/projects/timepunch",
+    href: "/portfolio/timepunch",
   },
   {
     title: "Portfolio Generator",
@@ -26,7 +26,7 @@ export const engineeringProjects: EngineeringProject[] = [
     type: "personal",
     status: "Prototype",
     technologies: ["C#", ".NET Aspire", "React", "TypeScript"],
-    href: "/projects/portfolio-generator",
+    href: "/portfolio/portfolio-generator",
   },
   {
     title: "RPG Engine",
@@ -35,6 +35,6 @@ export const engineeringProjects: EngineeringProject[] = [
     type: "personal",
     status: "Active project",
     technologies: ["C#", "MonoGame", "xUnit", "XML"],
-    href: "/projects/rpg-engine",
+    href: "/portfolio/rpg-engine",
   },
 ];

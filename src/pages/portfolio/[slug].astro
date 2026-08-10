@@ -25,7 +25,7 @@ const { project } = Astro.props;
 
 const siteUrl = new URL("/", Astro.site).href;
 const portfolioUrl = new URL("/portfolio", Astro.site).href;
-const projectUrl = new URL(`/projects/${project.slug}`, Astro.site).href;
+const projectUrl = new URL(`/portfolio/${project.slug}`, Astro.site).href;
 
 const projectSchema = [
   {

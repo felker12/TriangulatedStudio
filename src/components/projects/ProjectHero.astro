@@ -29,11 +29,9 @@ const servicePackage = servicePackages.find(
   <div class="grid gap-14 lg:grid-cols-[1fr_0.72fr] lg:gap-24">
     <div class="max-w-4xl">
       <Eyebrow
-        text={
-          project.section === "professional"
-            ? "Professional project"
-            : "Engineering project"
-        }
+        text={project.section === "professional"
+          ? "Professional project"
+          : "Engineering project"}
       />
 
       <h1
@@ -70,7 +68,7 @@ const servicePackage = servicePackages.find(
     </div>
 
     <aside
-      class="relative border border-border/60 bg-white/[0.02]
+      class="relative border border-border/60 bg-white/2
              p-6 sm:p-8"
       style="clip-path: polygon(
         0 0,
@@ -82,14 +80,18 @@ const servicePackage = servicePackages.find(
     >
       <dl class="divide-y divide-border/60">
         <div class="grid grid-cols-[7rem_1fr] gap-5 py-4 first:pt-0">
-          <dt class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan">
+          <dt
+            class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan"
+          >
             Category
           </dt>
           <dd class="text-sm leading-6 text-text">{project.category}</dd>
         </div>
 
         <div class="grid grid-cols-[7rem_1fr] gap-5 py-4">
-          <dt class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan">
+          <dt
+            class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan"
+          >
             Role
           </dt>
           <dd class="text-sm leading-6 text-text">{project.role}</dd>
@@ -118,7 +120,9 @@ const servicePackage = servicePackages.find(
         }
 
         <div class="grid grid-cols-[7rem_1fr] gap-5 py-4">
-          <dt class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan">
+          <dt
+            class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan"
+          >
             Year
           </dt>
           <dd class="text-sm leading-6 text-text">{project.year}</dd>
@@ -147,14 +151,17 @@ const servicePackage = servicePackages.find(
         }
       </dl>
 
-      <p class="mt-7 border-t border-border/60 pt-6 text-sm leading-6 text-text-muted">
+      <p
+        class="mt-7 border-t border-border/60 pt-6 text-sm leading-6 text-text-muted"
+      >
         {project.attribution}
       </p>
 
       <div
         aria-hidden="true"
         class="absolute -bottom-10 -right-10 h-28 w-28 rotate-45 border border-cyan/8"
-      ></div>
+      >
+      </div>
     </aside>
   </div>
 </Section>

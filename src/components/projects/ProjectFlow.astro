@@ -35,7 +35,8 @@ const { flow } = Astro.props;
       class="absolute left-[7%] right-[7%] top-5 hidden h-px
              bg-linear-to-r from-transparent via-border to-transparent
              lg:block"
-    ></div>
+    >
+    </div>
 
     {
       flow.steps.map((step, index) => (
@@ -50,7 +51,7 @@ const { flow } = Astro.props;
           ]}
         >
           <div
-            class="absolute -left-[0.3rem] top-0 h-2.5 w-2.5
+            class="absolute left-[-0.3rem] top-0 h-2.5 w-2.5
                    rounded-full bg-cyan
                    transition-transform duration-300
                    group-hover:scale-125

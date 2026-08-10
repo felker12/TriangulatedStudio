@@ -26,13 +26,15 @@ const { projectTitle, features } = Astro.props;
     maxWidth="max-w-3xl"
   />
 
-  <div class="mt-14 grid border-l border-t border-border/60 md:grid-cols-2 lg:grid-cols-3">
+  <div
+    class="mt-14 grid border-l border-t border-border/60 md:grid-cols-2 lg:grid-cols-3"
+  >
     {
       features.map((feature, index) => (
         <article
           class="min-h-64 border-b border-r border-border/60
                  p-7 transition-colors duration-200
-                 hover:bg-white/[0.02] sm:p-8"
+                 hover:bg-white/2 sm:p-8"
         >
           <span class="font-mono text-xs tracking-[0.16em] text-cyan">
             {String(index + 1).padStart(2, "0")}
@@ -42,9 +44,7 @@ const { projectTitle, features } = Astro.props;
             {feature.title}
           </h3>
 
-          <p class="mt-4 leading-7 text-text-muted">
-            {feature.description}
-          </p>
+          <p class="mt-4 leading-7 text-text-muted">{feature.description}</p>
         </article>
       ))
     }

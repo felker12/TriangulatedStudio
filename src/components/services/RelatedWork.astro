@@ -24,7 +24,7 @@ function getPackageName(packageId: string): string {
 <Section
   id="related-work"
   labelledBy="related-work-title"
-  background="default"
+  background="surface"
   borderTop
 >
   <SectionHeader
@@ -60,7 +60,7 @@ function getPackageName(packageId: string): string {
         {
           websiteProjects.map((project) => (
             <a
-              href={`/projects/${project.slug}`}
+              href={`/portfolio/${project.slug}`}
               class="group flex min-h-24 items-center
                      justify-between gap-6 py-5"
             >
@@ -114,7 +114,7 @@ function getPackageName(packageId: string): string {
         {
           developmentProjects.map((project) => (
             <a
-              href={`/projects/${project.slug}`}
+              href={`/portfolio/${project.slug}`}
               class="group flex min-h-24 items-center
                      justify-between gap-6 py-5"
             >
