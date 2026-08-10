@@ -1,10 +1,9 @@
-// src/data/projects/projectDetails.ts
-
+import type { ImageMetadata } from "astro";
 import type { PackageId } from "@data/services/packages";
-import type {
-  PortfolioSection,
-  ProjectType,
-} from "@data/portfolio/completedProjects";
+
+export type PortfolioSection = "professional" | "engineering";
+
+export type ProjectType = "employment" | "client" | "personal" | "open-source";
 
 export interface ProjectScreenshot {
   src: string;
@@ -49,8 +48,10 @@ export interface ProjectLink {
 
 export interface ProjectDetail {
   slug: string;
+
   title: string;
   seoTitle?: string;
+  summary: string;
   category: string;
   description: string;
 
@@ -62,10 +63,16 @@ export interface ProjectDetail {
   employer?: string;
   client?: string;
   attribution: string;
+
   year: number;
   status?: string;
 
   tags: string[];
+
+  cardImage: ImageMetadata;
+  cardImageAlt: string;
+  featured?: boolean;
+
   links?: ProjectLink[];
   screenshots: ProjectScreenshot[];
 

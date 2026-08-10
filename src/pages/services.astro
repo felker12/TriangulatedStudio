@@ -10,6 +10,9 @@ import CustomDevelopment from "@components/services/CustomDevelopment.astro";
 import AdditionalServices from "@components/services/AdditionalServices.astro";
 import SupportPlans from "@components/services/SupportPlans.astro";
 import Availability from "@components/services/Availability.astro";
+import RelatedWork from "@components/services/RelatedWork.astro";
+
+import { servicePackages } from "@data/services/packages";
 
 const siteUrl = new URL("/", Astro.site).href;
 const servicesUrl = new URL("/services", Astro.site).href;
@@ -64,36 +67,19 @@ const serviceSchema = [
       },
     ],
   },
-  {
+
+  ...servicePackages.map((servicePackage) => ({
     "@type": "Service",
-    "@id": `${servicesUrl}#web-design-development`,
-    name: "Web Design and Development",
-    description:
-      "Custom website design and development focused on responsive interfaces, maintainable architecture, performance, usability, and business goals.",
-    url: `${servicesUrl}#website-packages`,
+    "@id": `${servicesUrl}#service-${servicePackage.id}`,
+    name:
+      servicePackage.id === "custom-development"
+        ? servicePackage.name
+        : `${servicePackage.name} Website Package`,
+    description: servicePackage.description,
+    url: servicesUrl,
     provider,
     areaServed: serviceAreas,
-  },
-  {
-    "@type": "Service",
-    "@id": `${servicesUrl}#custom-development`,
-    name: "Custom Software Development",
-    description:
-      "Custom software, web applications, and digital tools designed around specific workflows, users, and technical requirements.",
-    url: `${servicesUrl}#custom-development`,
-    provider,
-    areaServed: serviceAreas,
-  },
-  {
-    "@type": "Service",
-    "@id": `${servicesUrl}#website-support`,
-    name: "Website Support and Maintenance",
-    description:
-      "Ongoing website maintenance, technical support, updates, improvements, and continued development.",
-    url: `${servicesUrl}#support-plans`,
-    provider,
-    areaServed: serviceAreas,
-  },
+  })),
 ];
 ---
 
@@ -157,6 +143,7 @@ const serviceSchema = [
   <AdditionalServices />
   <SupportPlans />
   <Availability />
+  <RelatedWork />
 
   <Section
     id="service-area"

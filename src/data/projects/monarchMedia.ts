@@ -1,6 +1,7 @@
 // src/data/projects/monarchMedia.ts
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
+import monarchMediaImage from "@assets/projects/monarch-media/admin.png";
 
 const screenshotRoot = "/src/assets/projects/monarch-media/";
 
@@ -23,6 +24,13 @@ export const monarchMediaProject: ProjectDetail = {
     "Designed and developed while employed by Southard Homes LLC for Monarch Media LLC.",
   year: 2026,
   status: "Live",
+
+  summary:
+    "A modern digital studio website built around clear service presentation, strong visual identity, performance, and a custom administrative backend.",
+
+  cardImage: monarchMediaImage,
+  cardImageAlt: "Monarch Media website displayed on desktop and mobile devices",
+  featured: true,
 
   tags: [
     "Astro",

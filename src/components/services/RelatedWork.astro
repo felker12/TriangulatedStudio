@@ -1,0 +1,149 @@
+---
+import Section from "@components/ui/Section.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+
+import { completedProjects } from "@data/portfolio/completedProjects";
+import { servicePackages } from "@data/services/packages";
+
+const websiteProjects = completedProjects.filter(
+  (project) => project.packageId !== "custom-development",
+);
+
+const developmentProjects = completedProjects.filter(
+  (project) => project.packageId === "custom-development",
+);
+
+function getPackageName(packageId: string): string {
+  return (
+    servicePackages.find((servicePackage) => servicePackage.id === packageId)
+      ?.name ?? "Custom project"
+  );
+}
+---
+
+<Section
+  id="related-work"
+  labelledBy="related-work-title"
+  background="default"
+  borderTop
+>
+  <SectionHeader
+    id="related-work-title"
+    eyebrow="Related work"
+    title="See the approach"
+    muted="in real projects."
+    description="Selected website and software projects connected to the services offered by Triangulated Studio."
+    maxWidth="max-w-3xl"
+  />
+
+  <div class="mt-12 grid gap-14
+           lg:grid-cols-2 lg:gap-16">
+    <!-- Websites -->
+    <div>
+      <header class="border-b border-border/60 pb-4">
+        <p
+          class="font-mono text-[0.68rem] uppercase
+                 tracking-[0.2em] text-cyan"
+        >
+          Websites
+        </p>
+
+        <h3
+          class="mt-2 font-display text-2xl font-medium
+                 tracking-tight text-text"
+        >
+          Web design & development
+        </h3>
+      </header>
+
+      <div class="divide-y divide-border/60">
+        {
+          websiteProjects.map((project) => (
+            <a
+              href={`/projects/${project.slug}`}
+              class="group flex min-h-24 items-center
+                     justify-between gap-6 py-5"
+            >
+              <div class="min-w-0">
+                <p
+                  class="font-display text-lg font-medium text-text
+                         transition-colors duration-200
+                         group-hover:text-cyan"
+                >
+                  {project.title}
+                </p>
+
+                <p class="mt-1 text-sm leading-6 text-text-muted">
+                  {getPackageName(project.packageId)}
+                </p>
+              </div>
+
+              <span
+                class="shrink-0 font-mono text-[0.62rem] uppercase
+                       tracking-[0.18em] text-text-muted
+                       transition-colors duration-200
+                       group-hover:text-cyan"
+              >
+                View project
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Software -->
+    <div>
+      <header class="border-b border-border/60 pb-4">
+        <p
+          class="font-mono text-[0.68rem] uppercase
+                 tracking-[0.2em] text-cyan"
+        >
+          Software
+        </p>
+
+        <h3
+          class="mt-2 font-display text-2xl font-medium
+                 tracking-tight text-text"
+        >
+          Custom development
+        </h3>
+      </header>
+
+      <div class="divide-y divide-border/60">
+        {
+          developmentProjects.map((project) => (
+            <a
+              href={`/projects/${project.slug}`}
+              class="group flex min-h-24 items-center
+                     justify-between gap-6 py-5"
+            >
+              <div class="min-w-0">
+                <p
+                  class="font-display text-lg font-medium text-text
+                         transition-colors duration-200
+                         group-hover:text-cyan"
+                >
+                  {project.title}
+                </p>
+
+                <p class="mt-1 text-sm leading-6 text-text-muted">
+                  {project.category}
+                </p>
+              </div>
+
+              <span
+                class="shrink-0 font-mono text-[0.62rem] uppercase
+                       tracking-[0.18em] text-text-muted
+                       transition-colors duration-200
+                       group-hover:text-cyan"
+              >
+                View project
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

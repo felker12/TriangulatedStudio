@@ -1,5 +1,5 @@
 // src/data/projects/anthonyFelker.ts
-
+import personalPortfolioImage from "@assets/projects/portfolio/home.png";
 import type { ProjectDetail } from "@data/projects/projectDetails";
 
 const screenshotRoot = "/src/assets/projects/portfolio/";
@@ -19,6 +19,14 @@ export const anthonyFelkerProject: ProjectDetail = {
   attribution: "Designed and developed independently.",
   year: 2026,
   status: "Live",
+
+  summary:
+    "A personal portfolio designed to present software engineering, web development, professional experience, and technical projects through a polished, performance-focused interface.",
+
+  cardImage: personalPortfolioImage,
+  cardImageAlt:
+    "AnthonyFelker.com personal portfolio displayed on a desktop screen",
+  featured: true,
 
   tags: [
     "Astro",

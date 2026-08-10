@@ -1,6 +1,7 @@
 // src/data/projects/southardHomes.ts
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
+import southardHomesImage from "@assets/projects/southard-homes/home.png";
 
 const screenshotRoot = "/src/assets/projects/southard-homes/";
 
@@ -22,6 +23,14 @@ export const southardHomesProject: ProjectDetail = {
   attribution: "Designed and developed while employed by Southard Homes LLC.",
   year: 2026,
   status: "Live",
+
+  summary:
+    "A modern residential construction website designed to showcase available homes, communicate quality, and make property discovery simple.",
+
+  cardImage: southardHomesImage,
+  cardImageAlt:
+    "Southard Homes website displayed on desktop and mobile devices",
+  featured: true,
 
   tags: ["Astro", "TypeScript", "Tailwind CSS", "Netlify", "SEO"],
   links: [

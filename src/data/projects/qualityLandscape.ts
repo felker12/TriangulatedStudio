@@ -1,6 +1,7 @@
 // src/data/projects/qualityLandscape.ts
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
+import qualityLandscapeImage from "@assets/projects/quality-landscape/home.png";
 
 const screenshotRoot = "/src/assets/projects/quality-landscape/";
 
@@ -23,6 +24,14 @@ export const qualityLandscapeProject: ProjectDetail = {
     "Designed and developed while employed by Southard Homes LLC for Quality Landscape & Leisure.",
   year: 2026,
   status: "Live",
+
+  summary:
+    "A landscaping and outdoor-living website focused on service discovery, local search visibility, project galleries, and lead generation.",
+
+  cardImage: qualityLandscapeImage,
+  cardImageAlt:
+    "Quality Landscape and Leisure website displayed on desktop and mobile devices",
+  featured: true,
 
   tags: ["Astro", "TypeScript", "Tailwind CSS", "Netlify", "Local SEO"],
   links: [

@@ -1,6 +1,7 @@
 // src/data/projects/timePunch.ts
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
+import timePunchImage from "@assets/projects/timepunch/dash.png";
 
 const screenshotRoot = "/src/assets/projects/timepunch/";
 
@@ -20,6 +21,12 @@ export const timePunchProject: ProjectDetail = {
   attribution: "Independent software engineering project.",
   year: 2026,
   status: "In development",
+
+  summary:
+    "A full-stack time-tracking application built around secure authentication, structured API design, caching, and modern application orchestration.",
+
+  cardImage: timePunchImage,
+  cardImageAlt: "TimePunch application dashboard",
 
   tags: [
     "C#",

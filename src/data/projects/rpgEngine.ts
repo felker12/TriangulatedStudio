@@ -3,6 +3,7 @@
 import type { ProjectDetail } from "@data/projects/projectDetails";
 
 const screenshotRoot = "/src/assets/projects/engine/";
+import rpgEngineImage from "@assets/projects/engine/gameplay.png";
 
 export const rpgEngineProject: ProjectDetail = {
   slug: "rpg-engine",
@@ -20,6 +21,13 @@ export const rpgEngineProject: ProjectDetail = {
   attribution: "Independent software engineering project.",
   year: 2026,
   status: "Active project",
+
+  summary:
+    "A custom 2D RPG engine featuring rendering, animation, combat, persistence, geometry systems, testing, and editor tooling.",
+
+  cardImage: rpgEngineImage,
+  cardImageAlt: "Custom RPG engine and game project",
+  featured: true,
 
   tags: ["C#", "MonoGame", "xUnit", "XML", "WinForms"],
   links: [

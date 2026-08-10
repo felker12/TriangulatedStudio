@@ -1,6 +1,7 @@
 // src/data/projects/portfolioGenerator.ts
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
+import portfolioGeneratorImage from "@assets/projects/portfolio-generator/home.png";
 
 const screenshotRoot = "/src/assets/projects/portfolio-generator/";
 
@@ -20,6 +21,12 @@ export const portfolioGeneratorProject: ProjectDetail = {
   attribution: "Independent software engineering project.",
   year: 2026,
   status: "Prototype",
+
+  summary:
+    "A document-driven portfolio generation system that converts structured Word content into responsive portfolio websites.",
+
+  cardImage: portfolioGeneratorImage,
+  cardImageAlt: "Portfolio Generator application interface",
 
   tags: [
     "C#",
