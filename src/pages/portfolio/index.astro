@@ -1,5 +1,6 @@
 ---
-//src/portfolio/index.astro
+// src/pages/portfolio/index.astro
+
 import Layout from "@layouts/Layout.astro";
 
 import Eyebrow from "@components/ui/Eyebrow.astro";
@@ -11,11 +12,34 @@ import {
   engineeringProjects,
   professionalProjects,
 } from "@data/portfolio/completedProjects";
+
+const siteUrl = new URL("/", Astro.site).href;
+const portfolioUrl = new URL("/portfolio", Astro.site).href;
+
+const portfolioSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${portfolioUrl}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Portfolio",
+      item: portfolioUrl,
+    },
+  ],
+};
 ---
 
 <Layout
   title="Web Design & Software Development Portfolio"
   description="Explore websites, digital systems, and independent software engineering projects designed and developed by Triangulated Studio."
+  schema={portfolioSchema}
 >
   <Section
     id="portfolio-intro"

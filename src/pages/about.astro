@@ -6,11 +6,34 @@ import StudioStory from "@components/about/StudioStory.astro";
 import StudioBackground from "@components/about/StudioBackground.astro";
 import StudioModel from "@components/about/StudioModel.astro";
 import AboutCTA from "@components/about/AboutCTA.astro";
+
+const siteUrl = new URL("/", Astro.site).href;
+const aboutUrl = new URL("/about", Astro.site).href;
+
+const aboutSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${aboutUrl}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "About",
+      item: aboutUrl,
+    },
+  ],
+};
 ---
 
 <Layout
   title="About the Studio"
   description="Learn about Triangulated Studio, an independent Terre Haute studio combining web design, software development, strategy, and digital design."
+  schema={aboutSchema}
 >
   <AboutHero />
   <StudioStory />

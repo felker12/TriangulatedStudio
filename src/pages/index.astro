@@ -9,13 +9,67 @@ import SelectedWork from "@components/home/SelectedWork.astro";
 import ServicesOverview from "@components/home/ServicesOverview.astro";
 import SoftwareEngineering from "@components/home/SoftwareEngineering.astro";
 import WhyTriangulated from "@components/home/WhyTriangulated.astro";
+
+const siteUrl = new URL("/", Astro.site).href;
+const logoUrl = new URL("/favicon.svg", Astro.site).href;
+
+const homeSchema = [
+  {
+    "@type": "Organization",
+    "@id": `${siteUrl}#organization`,
+    name: "Triangulated Studio",
+    url: siteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: logoUrl,
+    },
+    description:
+      "Triangulated Studio is a web design and development studio creating modern websites, digital experiences, visual identities, and custom software.",
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Terre Haute",
+        containedInPlace: {
+          "@type": "State",
+          name: "Indiana",
+        },
+      },
+      {
+        "@type": "City",
+        name: "Brazil",
+        containedInPlace: {
+          "@type": "State",
+          name: "Indiana",
+        },
+      },
+      {
+        "@type": "AdministrativeArea",
+        name: "Vigo County, Indiana",
+      },
+      {
+        "@type": "AdministrativeArea",
+        name: "Clay County, Indiana",
+      },
+    ],
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${siteUrl}#website`,
+    url: siteUrl,
+    name: "Triangulated Studio",
+    publisher: {
+      "@id": `${siteUrl}#organization`,
+    },
+  },
+];
 ---
 
 <Layout
   title="Terre Haute Web Design & Development"
-  description="Triangulated Studio provides website development, web design, branding, and custom software for businesses in Terre Haute, Indiana and beyond."
+  description="Triangulated Studio provides web design, website development, branding, and custom software for businesses in Terre Haute, Indiana and beyond."
   image="/opengraph.jpg"
   imageAlt="Triangulated Studio geometric logo"
+  schema={homeSchema}
 >
   <Hero />
 
