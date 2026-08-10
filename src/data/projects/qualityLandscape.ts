@@ -2,7 +2,7 @@
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
 
-const screenshotRoot = "../src/assets/projects/quality-landscape/";
+const screenshotRoot = "/src/assets/projects/quality-landscape/";
 
 export const qualityLandscapeProject: ProjectDetail = {
   slug: "quality-landscape-and-leisure",

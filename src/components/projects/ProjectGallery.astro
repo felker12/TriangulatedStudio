@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 
 import Section from "@components/ui/Section.astro";
@@ -12,7 +14,34 @@ interface Props {
 }
 
 const { projectTitle, screenshots } = Astro.props;
+
+const projectImages = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/projects/**/*.{png,jpg,jpeg,webp,avif,PNG,JPG,JPEG,WEBP,AVIF}",
+  {
+    eager: true,
+  },
+);
+
+function getProjectImage(src: string): ImageMetadata {
+  const imageModule = projectImages[src];
+
+  if (!imageModule) {
+    throw new Error(`Project screenshot not found: ${src}`);
+  }
+
+  return imageModule.default;
+}
+
 const [featuredScreenshot, ...remainingScreenshots] = screenshots;
+
+const featuredImage = featuredScreenshot
+  ? getProjectImage(featuredScreenshot.src)
+  : undefined;
+
+const remainingImages = remainingScreenshots.map((screenshot) => ({
+  screenshot,
+  image: getProjectImage(screenshot.src),
+}));
 ---
 
 <Section
@@ -32,10 +61,10 @@ const [featuredScreenshot, ...remainingScreenshots] = screenshots;
   />
 
   {
-    featuredScreenshot && (
+    featuredScreenshot && featuredImage && (
       <figure class="mt-14">
         <a
-          href={featuredScreenshot.src}
+          href={featuredImage.src}
           target="_blank"
           rel="noreferrer"
           class="group relative block overflow-hidden border border-border/60 bg-surface"
@@ -47,8 +76,8 @@ const [featuredScreenshot, ...remainingScreenshots] = screenshots;
             0 100%
           );"
         >
-          <img
-            src={featuredScreenshot.src}
+          <Image
+            src={featuredImage}
             width={featuredScreenshot.width}
             height={featuredScreenshot.height}
             alt={featuredScreenshot.alt}
@@ -66,30 +95,28 @@ const [featuredScreenshot, ...remainingScreenshots] = screenshots;
           </span>
         </a>
 
-        {
-          featuredScreenshot.caption && (
-            <figcaption class="mt-4 text-sm leading-6 text-text-muted">
-              {featuredScreenshot.caption}
-            </figcaption>
-          )
-        }
+        {featuredScreenshot.caption && (
+          <figcaption class="mt-4 text-sm leading-6 text-text-muted">
+            {featuredScreenshot.caption}
+          </figcaption>
+        )}
       </figure>
     )
   }
 
   {
-    remainingScreenshots.length > 0 && (
+    remainingImages.length > 0 && (
       <div class="mt-8 grid gap-8 md:grid-cols-2">
-        {remainingScreenshots.map((screenshot) => (
+        {remainingImages.map(({ screenshot, image }) => (
           <figure>
             <a
-              href={screenshot.src}
+              href={image.src}
               target="_blank"
               rel="noreferrer"
               class="group relative block overflow-hidden border border-border/60 bg-surface"
             >
-              <img
-                src={screenshot.src}
+              <Image
+                src={image}
                 width={screenshot.width}
                 height={screenshot.height}
                 alt={screenshot.alt}
@@ -107,13 +134,11 @@ const [featuredScreenshot, ...remainingScreenshots] = screenshots;
               </span>
             </a>
 
-            {
-              screenshot.caption && (
-                <figcaption class="mt-4 text-sm leading-6 text-text-muted">
-                  {screenshot.caption}
-                </figcaption>
-              )
-            }
+            {screenshot.caption && (
+              <figcaption class="mt-4 text-sm leading-6 text-text-muted">
+                {screenshot.caption}
+              </figcaption>
+            )}
           </figure>
         ))}
       </div>

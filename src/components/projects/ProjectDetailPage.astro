@@ -27,10 +27,7 @@ const { project } = Astro.props;
 
 {
   project.features.length > 0 && (
-    <ProjectFeatures
-      projectTitle={project.title}
-      features={project.features}
-    />
+    <ProjectFeatures projectTitle={project.title} features={project.features} />
   )
 }
 

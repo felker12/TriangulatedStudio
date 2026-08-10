@@ -2,7 +2,7 @@
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
 
-const screenshotRoot = "../src/assets/projects/monarch-media/";
+const screenshotRoot = "/src/assets/projects/monarch-media/";
 
 export const monarchMediaProject: ProjectDetail = {
   slug: "monarch-media",

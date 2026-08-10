@@ -2,7 +2,7 @@
 
 import type { ProjectDetail } from "@data/projects/projectDetails";
 
-const screenshotRoot = "../src/assets/projects/engine/";
+const screenshotRoot = "/src/assets/projects/engine/";
 
 export const rpgEngineProject: ProjectDetail = {
   slug: "rpg-engine",
