@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.triangulatedstudio.com/sitemap-index.xml
