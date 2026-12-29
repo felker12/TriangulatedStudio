@@ -1,0 +1,27 @@
+---
+import Section from "@components/ui/Section.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+const questions = [
+  ["How much does a website cost?", "Every project receives a quote based on its requirements, content, complexity, integrations and functionality. Website packages are starting points for defining scope. Request a free quote to discuss what makes sense for your business."],
+  ["How long does a website take?", "The schedule depends on the scope, content readiness, feedback and current project availability. Timing and milestones are discussed before work begins."],
+  ["Can you redesign an existing website?", "Yes. A review of your current website helps identify what to retain and what to improve, including navigation, mobile usability, content and inquiry forms. Changes to an existing platform are subject to technical review."],
+  ["Can I update my own website?", "Yes, when suitable for the project. Options include self-service content management for galleries, services or news, studio-managed updates, and custom administration for more specialized needs."],
+  ["Do you provide hosting?", "Managed hosting is an optional service. Hosting can be arranged separately or combined with maintenance, and client-managed alternatives can be discussed. The right setup depends on your website."],
+  ["Do you offer ongoing maintenance?", "Optional maintenance plans provide scheduled support, routine updates and agreed monitoring. Scope and included time are set out in the maintenance agreement; larger development work is quoted separately."],
+  ["Do you work with businesses outside Crawfordsville?", "Yes. Triangulated Studio serves surrounding communities and welcomes remote projects. In-person meetings depend on location and appointment availability."],
+  ["What do I need to provide?", "Start with your business goals, service information and any existing logo, brand guidelines, photographs or visual references. You do not need finished mockups. The studio handles layout and visual implementation, with basic content assistance available."],
+];
+---
+<Section id="home-faq" labelledBy="home-faq-title">
+  <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <SectionHeader id="home-faq-title" eyebrow="Common questions" title="Before we begin." description="Practical answers to help you plan your next website." />
+    <div class="border-t border-border/60">
+      {questions.map(([question, answer]) => (
+        <details class="group border-b border-border/60 py-2">
+          <summary class="cursor-pointer py-5 font-display text-lg font-medium text-text marker:text-cyan">{question}</summary>
+          <p class="pb-6 leading-7 text-text-muted">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>

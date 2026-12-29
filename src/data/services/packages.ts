@@ -1,18 +1,13 @@
 // src/data/services/packages.ts
 
 export type PackageId =
-  | "foundation"
-  | "business"
-  | "custom-website"
-  | "custom-development";
+  "foundation" | "business" | "custom-website" | "custom-development";
 
 export interface ServicePackage {
   id: PackageId;
   name: string;
   eyebrow: string;
   description: string;
-  priceLabel: string;
-  price?: number;
   featured?: boolean;
   href: string;
   features: string[];
@@ -26,8 +21,6 @@ export const servicePackages: ServicePackage[] = [
     eyebrow: "Focused web presence",
     description:
       "A polished custom website for small businesses that need a clear, credible place to send customers.",
-    priceLabel: "Starting at",
-    price: 1250,
     href: "/contact?package=foundation",
     features: [
       "Custom responsive website",
@@ -36,7 +29,7 @@ export const servicePackages: ServicePackage[] = [
       "Mobile-first development",
       "Basic on-page SEO",
       "Performance optimization",
-      "Analytics setup",
+      "Analytics setup where appropriate",
       "Deployment and launch support",
       "One revision round",
     ],
@@ -53,19 +46,19 @@ export const servicePackages: ServicePackage[] = [
     eyebrow: "Built for established businesses",
     description:
       "A larger custom website for businesses that need more content, stronger search foundations, and a structured way to present their work.",
-    priceLabel: "Starting at",
-    price: 2750,
     featured: true,
     href: "/contact?package=business",
     features: [
       "Everything in Foundation",
-      "Up to 8–10 core pages",
+      "Approximately 8–10 core pages, as scoped",
       "One structured content collection",
+      "Project or service galleries",
       "Advanced inquiry form",
       "Expanded on-page SEO",
       "Analytics and search configuration",
       "Limited content migration",
       "Two revision rounds",
+      "Optional client-managed content, scoped separately",
     ],
     bestFor: [
       "Established local businesses",
@@ -80,8 +73,6 @@ export const servicePackages: ServicePackage[] = [
     eyebrow: "Expanded digital platform",
     description:
       "A custom-scoped website for businesses that need content management, multiple collections, integrations, or functionality beyond a standard marketing site.",
-    priceLabel: "Starting at",
-    price: 4000,
     href: "/contact?package=custom-website",
     features: [
       "Custom discovery and project planning",
@@ -92,6 +83,7 @@ export const servicePackages: ServicePackage[] = [
       "Advanced filtering or search",
       "Custom forms and interactions",
       "Third-party integrations",
+      "Custom business workflows",
       "Expanded migration and launch support",
     ],
     bestFor: [
@@ -107,7 +99,6 @@ export const servicePackages: ServicePackage[] = [
     eyebrow: "Software built around the problem",
     description:
       "Custom applications, dashboards, integrations, and internal tools designed around a specific business workflow.",
-    priceLabel: "Scoped individually",
     href: "/contact?package=custom-development",
     features: [
       "Discovery and requirements planning",

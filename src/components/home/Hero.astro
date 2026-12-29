@@ -13,44 +13,47 @@ import logoMark from "@assets/Logo_NoBackground.png";
 >
   <div
     class="mx-auto grid max-w-360 items-center gap-16
-           px-4 py-20 sm:py-24
-           lg:min-h-[calc(100svh-5rem)]
+           px-0 py-10 sm:py-16
+           lg:min-h-[38rem]
            lg:grid-cols-[1.08fr_0.92fr]
            xl:gap-24"
   >
     <div class="max-w-3xl">
-      <Eyebrow text="Independent digital studio" />
+      <Eyebrow text="Web design & development • Crawfordsville, Indiana" />
 
       <h1
         id="hero-title"
-        class="font-display text-5xl font-medium leading-[0.98]
+        class="font-display text-4xl font-medium leading-[1.05]
                tracking-[-0.045em] text-text
-               sm:text-6xl lg:text-7xl"
+               sm:text-6xl xl:text-7xl"
       >
-        Digital experiences,
-        <span class="text-text-muted"> designed from every angle. </span>
+        Professional websites
+        <span class="text-text-muted"> for local businesses. </span>
       </h1>
 
-      <p class="mt-8 max-w-xl text-lg leading-8 text-text-muted">
-        Triangulated Studio brings strategy, design, and engineering together to
-        create focused websites and custom digital tools for growing businesses.
+      <p class="mt-6 max-w-xl text-base leading-7 text-text-muted sm:mt-8 sm:text-lg sm:leading-8">
+        Triangulated Studio builds custom websites and software for small
+        businesses throughout Crawfordsville and west-central Indiana. From new
+        websites and redesigns to ongoing support, every project is shaped around
+        the needs of your business.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center gap-4">
+      <div class="mt-7 flex flex-wrap items-center gap-4 sm:mt-10">
         <LinkButton
-          href="/portfolio"
-          label="View portfolio"
-          variant="secondary"
-          marginTop={false}
-        />
-
-        <LinkButton
-          href="/services"
-          label="Explore services"
+          href="/contact?type=quote"
+          label="Request a Free Quote"
           variant="primary"
           marginTop={false}
         />
+
+        <LinkButton
+          href="/portfolio"
+          label="View Our Work"
+          variant="secondary"
+          marginTop={false}
+        />
       </div>
+      <a href="/contact?type=review" class="mt-6 inline-block py-2 text-sm text-cyan underline underline-offset-4">Request a Website Review</a>
     </div>
 
     <div class="relative mx-auto w-full max-w-lg">

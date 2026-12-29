@@ -3,36 +3,10 @@ import Section from "@components/ui/Section.astro";
 import SectionHeader from "@components/ui/SectionHeader.astro";
 
 const steps = [
-  {
-    number: "01",
-    title: "Strategy",
-    description:
-      "We establish the goals, audience, priorities, and measures of success before making design or technology decisions.",
-  },
-  {
-    number: "02",
-    title: "Identity",
-    description:
-      "We define the visual direction and establish a consistent foundation for how the business communicates.",
-  },
-  {
-    number: "03",
-    title: "Design",
-    description:
-      "We shape clear interfaces and thoughtful experiences around real users and meaningful business objectives.",
-  },
-  {
-    number: "04",
-    title: "Development",
-    description:
-      "We build fast, accessible, and maintainable digital products using technology suited to the project.",
-  },
-  {
-    number: "05",
-    title: "Growth",
-    description:
-      "After launch, we evaluate, refine, and support the work as the business and its needs continue to evolve.",
-  },
+  { number: "01", title: "Discovery & planning", description: "Discuss your business, audience and goals. Share your existing logo, content and references so we can agree on scope, schedule and responsibilities." },
+  { number: "02", title: "Design & development", description: "The studio plans the layout and builds your website around the agreed content and functionality. You do not need to supply finished designs." },
+  { number: "03", title: "Review & refinement", description: "Review the website, gather your feedback and refine the agreed details. Content, forms and mobile layouts are checked before launch." },
+  { number: "04", title: "Launch & ongoing support", description: "Launch on the agreed hosting setup, with a handoff suited to your website. Optional maintenance and hosting can support the next stage." },
 ];
 ---
 
@@ -45,14 +19,8 @@ const steps = [
     description="A focused process keeps strategy, design, and development aligned from the first conversation through launch and beyond."
   />
 
-  <ol class="relative mt-16 grid gap-0 lg:grid-cols-5">
-    <div
-      aria-hidden="true"
-      class="absolute left-[10%] right-[10%] top-5 hidden h-px
-             bg-linear-to-r from-transparent via-border to-transparent
-             lg:block"
-    >
-    </div>
+  <ol class="relative mt-16 grid gap-0 lg:grid-cols-4">
+
 
     {
       steps.map((step, index) => (

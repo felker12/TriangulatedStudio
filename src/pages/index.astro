@@ -1,89 +1,29 @@
 ---
 import Layout from "@layouts/Layout.astro";
-
-import DesignPhilosophy from "@components/home/DesignPhilosophy.astro";
 import FinalCTA from "@components/home/FinalCTA.astro";
 import Hero from "@components/home/Hero.astro";
 import Process from "@components/home/Process.astro";
 import SelectedWork from "@components/home/SelectedWork.astro";
 import ServicesOverview from "@components/home/ServicesOverview.astro";
-import SoftwareEngineering from "@components/home/SoftwareEngineering.astro";
 import WhyTriangulated from "@components/home/WhyTriangulated.astro";
-
-const siteUrl = new URL("/", Astro.site).href;
-const logoUrl = new URL("/favicon.svg", Astro.site).href;
-
-const homeSchema = [
-  {
-    "@type": "Organization",
-    "@id": `${siteUrl}#organization`,
-    name: "Triangulated Studio",
-    url: siteUrl,
-    logo: {
-      "@type": "ImageObject",
-      url: logoUrl,
-    },
-    description:
-      "Triangulated Studio is a web design and development studio creating modern websites, digital experiences, visual identities, and custom software.",
-    areaServed: [
-      {
-        "@type": "City",
-        name: "Terre Haute",
-        containedInPlace: {
-          "@type": "State",
-          name: "Indiana",
-        },
-      },
-      {
-        "@type": "City",
-        name: "Brazil",
-        containedInPlace: {
-          "@type": "State",
-          name: "Indiana",
-        },
-      },
-      {
-        "@type": "AdministrativeArea",
-        name: "Vigo County, Indiana",
-      },
-      {
-        "@type": "AdministrativeArea",
-        name: "Clay County, Indiana",
-      },
-    ],
-  },
-  {
-    "@type": "WebSite",
-    "@id": `${siteUrl}#website`,
-    url: siteUrl,
-    name: "Triangulated Studio",
-    publisher: {
-      "@id": `${siteUrl}#organization`,
-    },
-  },
-];
+import PackageOverview from "@components/home/PackageOverview.astro";
+import LocalArea from "@components/home/LocalArea.astro";
+import HomeFAQ from "@components/home/HomeFAQ.astro";
 ---
 
 <Layout
-  title="Terre Haute Web Design & Development"
-  description="Triangulated Studio provides web design, website development, branding, and custom software for businesses in Terre Haute, Indiana and beyond."
+  title="Web Design & Development in Crawfordsville, IN"
+  description="Custom websites, redesigns, maintenance, hosting and software for small businesses in Crawfordsville and west-central Indiana. Request a free project quote."
   image="/opengraph.jpg"
   imageAlt="Triangulated Studio geometric logo"
-  schema={homeSchema}
 >
   <Hero />
-
-  <DesignPhilosophy />
-
-  <Process />
-
   <ServicesOverview />
-
   <SelectedWork />
-
-  <SoftwareEngineering />
-
+  <PackageOverview />
   <WhyTriangulated />
-
+  <Process />
+  <LocalArea />
+  <HomeFAQ />
   <FinalCTA />
 </Layout>

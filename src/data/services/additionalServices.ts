@@ -39,7 +39,7 @@ export const additionalServices: AdditionalService[] = [
   {
     title: "Third-party integrations",
     description:
-      "Connect the website with supported scheduling, CRM, email, analytics, payment, or external data services.",
+      "Connect the website with supported scheduling, CRM, email, analytics, or external data services.",
   },
   {
     title: "Content migration",
@@ -47,14 +47,14 @@ export const additionalServices: AdditionalService[] = [
       "Move and organize useful content from an existing platform into the new website structure.",
   },
   {
-    title: "Copywriting and content support",
+    title: "Basic content assistance",
     description:
-      "Improve page structure, messaging, calls to action, and search-focused website content.",
+      "Organize supplied business information and clarify page structure, service descriptions, and calls to action.",
   },
   {
-    title: "Logo and identity refinement",
+    title: "Existing brand implementation",
     description:
-      "Improve an existing visual identity or establish the logo, typography, and color direction needed for the website.",
+      "Apply your existing logo, colors, and brand guidelines consistently across the website.",
   },
   {
     title: "SEO improvements",

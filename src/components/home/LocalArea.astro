@@ -1,0 +1,15 @@
+---
+import Section from "@components/ui/Section.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+import LinkButton from "@components/ui/LinkButton.astro";
+---
+<Section id="local-area" labelledBy="local-area-title" background="midnight" borderTop borderBottom>
+  <div class="grid gap-10 lg:grid-cols-2 lg:gap-20">
+    <SectionHeader id="local-area-title" eyebrow="Crawfordsville, Indiana" title="Local collaboration." muted="Remote projects welcome." />
+    <div>
+      <p class="text-lg leading-8 text-text-muted">Based in Crawfordsville, Triangulated Studio works with businesses in Montgomery County and surrounding west-central Indiana communities. Work directly with the developer who plans and builds your website.</p>
+      <p class="mt-5 leading-7 text-text-muted">Local project meetings are available by appointment, with evening and weekend appointments by arrangement. Remote meetings keep projects moving wherever your business is based.</p>
+      <LinkButton href="/service-areas" label="Explore service areas" />
+    </div>
+  </div>
+</Section>

@@ -1,219 +1,51 @@
 ---
 import Layout from "@layouts/Layout.astro";
-
 import Section from "@components/ui/Section.astro";
 import Eyebrow from "@components/ui/Eyebrow.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
 import LinkButton from "@components/ui/LinkButton.astro";
-
+import ServiceOverview from "@components/services/ServiceOverview.astro";
 import WebsitePackages from "@components/services/WebsitePackages.astro";
-import CustomDevelopment from "@components/services/CustomDevelopment.astro";
 import AdditionalServices from "@components/services/AdditionalServices.astro";
 import SupportPlans from "@components/services/SupportPlans.astro";
 import Availability from "@components/services/Availability.astro";
 import RelatedWork from "@components/services/RelatedWork.astro";
-
-import { servicePackages } from "@data/services/packages";
-
+import ServiceFAQs from "@components/services/ServiceFAQs.astro";
+import { services } from "@data/services/services";
 const siteUrl = new URL("/", Astro.site).href;
-const servicesUrl = new URL("/services", Astro.site).href;
-
-const provider = {
-  "@id": `${siteUrl}#organization`,
-};
-
-const serviceAreas = [
-  {
-    "@type": "City",
-    name: "Terre Haute",
-    containedInPlace: {
-      "@type": "State",
-      name: "Indiana",
-    },
-  },
-  {
-    "@type": "City",
-    name: "Brazil",
-    containedInPlace: {
-      "@type": "State",
-      name: "Indiana",
-    },
-  },
-  {
-    "@type": "AdministrativeArea",
-    name: "Vigo County, Indiana",
-  },
-  {
-    "@type": "AdministrativeArea",
-    name: "Clay County, Indiana",
-  },
-];
-
-const serviceSchema = [
-  {
-    "@type": "BreadcrumbList",
-    "@id": `${servicesUrl}#breadcrumb`,
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: servicesUrl,
-      },
-    ],
-  },
-
-  ...servicePackages.map((servicePackage) => ({
-    "@type": "Service",
-    "@id": `${servicesUrl}#service-${servicePackage.id}`,
-    name:
-      servicePackage.id === "custom-development"
-        ? servicePackage.name
-        : `${servicePackage.name} Website Package`,
-    description: servicePackage.description,
-    url: servicesUrl,
-    provider,
-    areaServed: serviceAreas,
-  })),
+const schema = services.map((service) => ({ "@type": "Service", name: service.title, description: service.description, url: new URL(`/services/${service.slug}`, Astro.site).href, provider: { "@id": `${siteUrl}#organization` }, areaServed: ["Crawfordsville, Indiana", "Montgomery County, Indiana", "West-central Indiana"] }));
+const faqs = [
+  { question: "Which service should I choose?", answer: "For a new website, begin with website design and development. If you already have a website, a free review or a detailed assessment can help clarify whether targeted improvements or a redesign make sense. You can also select Not Sure Yet on the contact form." },
+  { question: "Do packages have fixed prices?", answer: "Packages are starting points for discussing scope. Your quote depends on requirements, content, complexity, integrations, and functionality. Optional additions, hosting, and maintenance are agreed separately." },
+  { question: "Do you work with businesses outside Crawfordsville?", answer: "Yes. The studio serves Crawfordsville, Montgomery County, and surrounding west-central Indiana communities, with local meetings by appointment. Remote projects are also welcome." },
 ];
 ---
-
-<Layout
-  title="Web Design & Development Services"
-  description="Explore website design packages, custom web development, software development, and ongoing website support from Triangulated Studio in Terre Haute, Indiana."
-  schema={serviceSchema}
->
-  <Section
-    id="services-intro"
-    labelledBy="services-title"
-    background="default"
-    class="overflow-hidden"
-  >
-    <div class="relative max-w-5xl">
-      <Eyebrow text="Services and packages" />
-
-      <h1
-        id="services-title"
-        class="font-display text-5xl font-medium leading-[0.98]
-               tracking-[-0.045em] text-text
-               sm:text-6xl lg:text-7xl"
-      >
-        Thoughtful websites,
-        <span class="text-text-muted"> built at a focused scale. </span>
-      </h1>
-
-      <p class="mt-8 max-w-2xl text-lg leading-8 text-text-muted">
-        Triangulated Studio works with a limited number of clients to design and
-        develop focused websites, custom tools, and maintainable digital
-        systems.
-      </p>
-
-      <div class="mt-10 flex flex-wrap gap-4">
-        <LinkButton
-          href="#website-packages"
-          label="Explore website packages"
-          variant="primary"
-          marginTop={false}
-        />
-
-        <LinkButton
-          href="/contact"
-          label="Discuss a project"
-          variant="secondary"
-          marginTop={false}
-        />
-      </div>
-
-      <div
-        aria-hidden="true"
-        class="absolute -right-20 top-0 -z-10 h-48 w-48
-               rotate-45 border border-cyan/6"
-      >
-      </div>
+<Layout title="Website & Software Development Services" description="Custom websites, redesigns, maintenance, hosting, assessments, and software development from Triangulated Studio in Crawfordsville, Indiana." schema={schema}>
+  <Section labelledBy="services-title">
+    <Eyebrow text="Services and packages" />
+    <h1 id="services-title" class="max-w-5xl font-display text-5xl font-medium leading-tight tracking-[-0.04em] sm:text-6xl lg:text-7xl">Websites built around <span class="text-text-muted">your business.</span></h1>
+    <p class="mt-7 max-w-2xl text-lg leading-8 text-text-muted">Custom website development is the studio's main focus, with redesigns, ongoing support, and software development available when your business needs them. Work directly with an independent developer in Crawfordsville, Indiana.</p>
+    <div class="mt-9 flex flex-wrap gap-4"><LinkButton href="/contact?type=quote" label="Request a Free Quote" variant="primary" marginTop={false} /><LinkButton href="#website-packages" label="Explore Website Packages" marginTop={false} /></div>
+  </Section>
+  <ServiceOverview />
+  <WebsitePackages />
+  <Section labelledBy="content-options-title" background="midnight" borderTop>
+    <SectionHeader id="content-options-title" eyebrow="Content management" title="Choose how updates happen." description="The right approach depends on how often content changes and who will manage it." />
+    <div class="mt-10 divide-y divide-border border-y border-border">
+      <article class="grid gap-4 py-8 md:grid-cols-[0.7fr_1.3fr]"><h3 class="font-display text-2xl">Studio-managed updates</h3><p class="leading-7 text-text-muted">For websites that change occasionally, send updates to the studio through an agreed maintenance plan or separately authorized hourly work.</p></article>
+      <article class="grid gap-4 py-8 md:grid-cols-[0.7fr_1.3fr]"><h3 class="font-display text-2xl">Self-service content management</h3><p class="leading-7 text-text-muted">Manage news, articles, galleries, services, announcements, or listings through a content editor. This is an optional addition, selected and scoped around the content you need to maintain.</p></article>
+      <article class="grid gap-4 py-8 md:grid-cols-[0.7fr_1.3fr]"><h3 class="font-display text-2xl">Custom administration</h3><p class="leading-7 text-text-muted">For specialized information, user roles, complex workflows, or business integrations, custom administrative functionality can be scoped as part of a larger website or software project.</p></article>
     </div>
   </Section>
-
-  <WebsitePackages />
-  <CustomDevelopment />
   <AdditionalServices />
   <SupportPlans />
-  <Availability />
   <RelatedWork />
-
-  <Section
-    id="service-area"
-    labelledBy="service-area-title"
-    background="midnight"
-    borderTop
-    borderBottom
-  >
-    <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
-      <div>
-        <Eyebrow text="How we work" />
-
-        <h2
-          id="service-area-title"
-          class="max-w-3xl font-display text-4xl font-medium
-                 tracking-[-0.04em] text-text
-                 sm:text-5xl lg:text-6xl"
-        >
-          Local when it helps.{" "}
-          <span class="text-text-muted"> Remote when it makes sense. </span>
-        </h2>
-      </div>
-
-      <div class="lg:pt-8">
-        <p class="max-w-2xl text-lg leading-8 text-text-muted">
-          Triangulated Studio is based in west-central Indiana and works with
-          businesses in Terre Haute, Brazil, Vigo County, Clay County, and
-          beyond. Local clients can meet in person for discovery, planning, or
-          project discussions, while the full design and development process can
-          also be handled remotely.
-        </p>
-
-        <p class="mt-5 max-w-2xl leading-7 text-text-muted">
-          Whether we are sitting down locally or working across distance, the
-          process stays focused on clear communication, defined goals, and a
-          maintainable final product.
-        </p>
-      </div>
-    </div>
-  </Section>
-
-  <Section
-    id="services-cta"
-    labelledBy="services-cta-title"
-    background="surface"
-    borderTop
-  >
-    <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-      <div>
-        <Eyebrow text="Have something different in mind?" />
-
-        <h2
-          id="services-cta-title"
-          class="max-w-4xl font-display text-4xl font-medium
-                 tracking-[-0.04em] text-text
-                 sm:text-5xl lg:text-6xl"
-        >
-          Start with the goal.{" "}
-          <span class="text-text-muted">
-            We can define the right scope together.
-          </span>
-        </h2>
-      </div>
-
-      <LinkButton
-        href="/contact"
-        label="Start a conversation"
-        variant="primary"
-        marginTop={false}
-      />
-    </div>
+  <Availability />
+  <ServiceFAQs faqs={faqs} />
+  <Section labelledBy="services-cta-title" background="surface" borderTop>
+    <Eyebrow text="Start with your goals" />
+    <h2 id="services-cta-title" class="max-w-3xl font-display text-3xl font-medium sm:text-5xl">Find the right scope for your business.</h2>
+    <p class="mt-6 max-w-2xl leading-7 text-text-muted">Share what you need, or start with a website review if you are unsure what should change. Local and remote project inquiries are welcome.</p>
+    <div class="mt-8 flex flex-wrap gap-4"><LinkButton href="/contact?type=quote" label="Request a Free Quote" variant="primary" marginTop={false} /><LinkButton href="/contact?type=review" label="Request a Website Review" marginTop={false} /><LinkButton href="/service-areas" label="View Service Areas" marginTop={false} /></div>
   </Section>
 </Layout>

@@ -1,0 +1,17 @@
+---
+import Section from "@components/ui/Section.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+import { services } from "@data/services/services";
+---
+<Section id="core-services" labelledBy="core-services-title" background="midnight" borderTop>
+  <SectionHeader id="core-services-title" eyebrow="What the studio offers" title="Websites first." muted="Support for what comes next." description="Start with a new website, improve an existing one, or discuss a specific business workflow." />
+  <div class="mt-12 divide-y divide-border border-y border-border">
+    {services.map((service, index) => (
+      <article class="grid gap-4 py-8 sm:grid-cols-[3rem_1fr] lg:grid-cols-[3rem_0.8fr_1fr] lg:gap-8">
+        <span class="font-mono text-xs tracking-widest text-cyan">{String(index + 1).padStart(2, "0")}</span>
+        <h3 class="font-display text-2xl font-medium tracking-tight"><a class="text-text hover:text-cyan" href={`/services/${service.slug}`}>{service.title} <span aria-hidden="true" class="text-cyan">&rarr;</span></a></h3>
+        <p class="max-w-2xl leading-7 text-text-muted sm:col-start-2 lg:col-start-auto">{service.description}</p>
+      </article>
+    ))}
+  </div>
+</Section>

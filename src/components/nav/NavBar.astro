@@ -1,106 +1,60 @@
 ---
-//src/components/nav/NavBar.astro
+import { Icon } from "astro-icon/components";
 import { navLinks } from "@data/nav";
-import NavItem from "@components/nav/NavItem.astro";
-import ProjectDropdown from "@components/nav/ProjectDropdown.astro";
+import NavDropdown from "./NavDropdown.astro";
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<nav
-  aria-label="Primary navigation"
-  class="flex min-h-18 justify-end gap-4
-      px-4 py-4 sm:px-6 lg:px-8"
->
-  <!-- Mobile menu toggle -->
-  <input
-    type="checkbox"
+<nav aria-label="Primary navigation" class="site-nav">
+  <button
+    type="button"
     id="menu-toggle"
-    class="peer sr-only"
-    aria-label="Toggle navigation menu"
     aria-controls="primary-navigation-links"
     aria-expanded="false"
-  />
-
-  <label
-    for="menu-toggle"
-    aria-label="Toggle navigation menu"
-    class="relative z-30 flex cursor-pointer flex-col gap-1.5 md:hidden
-        peer-checked:[&>span:nth-child(1)]:translate-y-2
-        peer-checked:[&>span:nth-child(1)]:rotate-45
-        peer-checked:[&>span:nth-child(2)]:opacity-0
-        peer-checked:[&>span:nth-child(3)]:-translate-y-2
-        peer-checked:[&>span:nth-child(3)]:-rotate-45"
   >
-    <span class="h-0.5 w-6 bg-white transition-all duration-300"></span>
-    <span class="h-0.5 w-6 bg-white transition-all duration-300"></span>
-    <span class="h-0.5 w-6 bg-white transition-all duration-300"></span>
-  </label>
+    Menu <Icon name="mdi:menu" size={18} aria-hidden="true" />
+  </button>
 
-  <!-- Navigation links -->
-  <ul
-    id="primary-navigation-links"
-    class="absolute inset-x-0 top-full flex max-h-0 flex-col
-        overflow-hidden border-b border-transparent
-        bg-[rgba(1,9,17,0.94)] p-0 opacity-0 backdrop-blur-xl
-        transition-[max-height,opacity,padding,border-color] duration-300 ease-in-out
-        peer-checked:max-h-128
-        peer-checked:py-4
-        peer-checked:opacity-100
-        md:static md:flex md:w-auto md:max-h-none md:flex-row md:items-center
-        md:gap-6 md:overflow-visible md:border-0 md:bg-transparent
-        md:p-0 md:opacity-100 md:backdrop-blur-none"
-  >
+  <ul id="primary-navigation-links">
     {
       navLinks.map((link) => {
-        const isActive =
-          link.href === "/"
-            ? currentPath === "/"
-            : currentPath.startsWith(link.href);
-
-        const hasChildren = (link.children?.length ?? 0) > 0;
-        const isContact = link.href === "/contact";
+        const path = link.href.split("?")[0];
+        const current = currentPath === path;
+        const active = current || currentPath.startsWith(`${path}/`);
+        const isPortfolio = path === "/portfolio";
 
         return (
-          <li class="group relative flex px-4 py-2 md:block md:p-0">
-            {isContact ? (
+          <li>
+            {link.children ? (
+              <details class="nav-disclosure">
+                <summary class:list={["nav-link", active && "active"]}>
+                  {link.label}
+                  <Icon name="mdi:chevron-down" size={16} aria-hidden="true" />
+                </summary>
+
+                <div class="nav-panel">
+                  <NavDropdown
+                    path={currentPath}
+                    groups={link.children}
+                    title={isPortfolio ? "Selected work" : undefined}
+                    overviewHref={link.href}
+                    overviewLabel={isPortfolio ? "View all projects" : "View all services"}
+                  />
+                </div>
+              </details>
+            ) : (
               <a
                 href={link.href}
-                aria-label={link.ariaLabel}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={current ? "page" : undefined}
                 class:list={[
-                  `relative inline-flex items-center justify-center gap-2
-                    overflow-hidden rounded-lg border px-4 py-2.5
-                    font-mono text-xs tracking-wide no-underline
-                    backdrop-blur-md transition-all duration-150
-                    hover:-translate-y-px
-                    hover:border-electric/70
-                    hover:bg-surface-light/60
-                    hover:text-electric
-                    hover:shadow-[0_0_32px_rgba(42,178,255,0.2)]
-                    focus-visible:outline-none
-                    focus-visible:ring-2
-                    focus-visible:ring-blue-soft
-                    focus-visible:ring-offset-2
-                    focus-visible:ring-offset-slate-950`,
-                  isActive
-                    ? `border-electric/60 bg-surface-light/50
-                        text-blue-soft shadow-[0_0_24px_rgba(42,178,255,0.16)]`
-                    : `border-electric/20 bg-surface-light/30
-                        text-blue-soft`,
+                  "nav-link",
+                  active && "active",
+                  path === "/contact" && "quote-link",
                 ]}
               >
                 {link.label}
               </a>
-            ) : (
-              <NavItem {...link} isActive={isActive} />
-            )}
-
-            {hasChildren && (
-              <ProjectDropdown
-                pathname={currentPath}
-                projectGroups={link.children ?? []}
-              />
             )}
           </li>
         );
@@ -108,3 +62,262 @@ const currentPath = Astro.url.pathname;
     }
   </ul>
 </nav>
+
+<style>
+  .site-nav {
+    padding: 1rem 0;
+  }
+
+  #menu-toggle {
+    display: none;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    color: var(--color-blue-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  #primary-navigation-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-disclosure {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    border-radius: 0.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    transition: color 150ms ease;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary :global(svg) {
+    flex-shrink: 0;
+    transition: transform 300ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  details[open] > summary {
+    color: var(--color-blue-soft);
+  }
+
+  .nav-link.active {
+    color: var(--color-cyan);
+  }
+
+  details[open] > summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .quote-link {
+    padding: 0.5rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-electric) 30%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-surface-light) 32%, transparent);
+    color: var(--color-blue-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .quote-link:hover,
+  .quote-link:focus-visible,
+  .quote-link.active {
+    border-color: color-mix(in srgb, var(--color-electric) 65%, transparent);
+    background: var(--color-surface);
+    box-shadow: 0 0 24px rgb(23 139 220 / 12%);
+  }
+
+  @media (min-width: 64rem) {
+    .site-nav {
+      padding-inline: 2rem;
+    }
+
+    .nav-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1;
+      width: max-content;
+      min-width: 18rem;
+      max-width: 21rem;
+      padding-top: 0.125rem;
+      filter: drop-shadow(0 18px 25px rgb(0 0 0 / 45%));
+    }
+
+    details[open] > .nav-panel {
+      animation: reveal-dropdown 160ms ease-out;
+    }
+
+    @keyframes reveal-dropdown {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+
+  @media (width < 64rem) {
+    #menu-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #primary-navigation-links {
+      position: absolute;
+      inset: 100% 0 auto;
+      display: none;
+      max-height: calc(100svh - 5rem);
+      overflow-y: auto;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-midnight);
+    }
+
+    .site-nav[data-open] #primary-navigation-links {
+      display: block;
+    }
+
+    .nav-link {
+      padding-inline: 0.65rem;
+    }
+
+    summary {
+      justify-content: space-between;
+    }
+
+    .nav-panel {
+      margin: 0.25rem 0.65rem 0.5rem;
+    }
+
+    .quote-link {
+      display: inline-flex;
+      margin-top: 0.5rem;
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (scripting: none) and (width < 64rem) {
+    #primary-navigation-links {
+      position: static;
+      display: block;
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".site-nav");
+  const menuToggle = nav?.querySelector<HTMLButtonElement>("#menu-toggle");
+  const disclosures = nav?.querySelectorAll<HTMLDetailsElement>(".nav-disclosure") ?? [];
+  const desktop = matchMedia("(min-width: 64rem)");
+  const mouseHover = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+  let hoveredDisclosure: HTMLDetailsElement | undefined;
+
+  function closeDisclosures(except?: HTMLDetailsElement) {
+    for (const disclosure of disclosures) {
+      if (disclosure !== except) disclosure.open = false;
+    }
+    if (hoveredDisclosure !== except) hoveredDisclosure = undefined;
+  }
+
+  function setMobileMenu(open: boolean) {
+    nav?.toggleAttribute("data-open", open);
+    menuToggle?.setAttribute("aria-expanded", String(open));
+    if (!open) closeDisclosures();
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    setMobileMenu(!nav?.hasAttribute("data-open"));
+  });
+
+  for (const disclosure of disclosures) {
+    const summary = disclosure.querySelector("summary");
+    const panel = disclosure.querySelector(".nav-panel");
+
+    disclosure.addEventListener("pointerenter", (event) => {
+      if (!desktop.matches || !mouseHover.matches || event.pointerType !== "mouse" || disclosure.open) {
+        return;
+      }
+
+      // Keep an open menu available while someone is tabbing through its links.
+      const focusedPanel = document.activeElement?.closest(".nav-panel");
+      if (focusedPanel) return;
+
+      closeDisclosures(disclosure);
+      hoveredDisclosure = disclosure;
+      disclosure.open = true;
+    });
+
+    disclosure.addEventListener("pointerleave", () => {
+      if (hoveredDisclosure === disclosure && !panel?.contains(document.activeElement)) {
+        disclosure.open = false;
+        hoveredDisclosure = undefined;
+      }
+    });
+
+    summary?.addEventListener("click", (event) => {
+      if (hoveredDisclosure === disclosure && event.detail > 0) {
+        // Clicking an already visible preview keeps it open until dismissed.
+        event.preventDefault();
+        hoveredDisclosure = undefined;
+      }
+    });
+
+    disclosure.addEventListener("toggle", () => {
+      if (disclosure.open) closeDisclosures(disclosure);
+      else if (hoveredDisclosure === disclosure) hoveredDisclosure = undefined;
+    });
+
+    disclosure.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !disclosure.contains(event.relatedTarget)) {
+        disclosure.open = false;
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+
+    const openDisclosure = Array.from(disclosures).find((disclosure) => disclosure.open);
+    if (openDisclosure) {
+      const focusInsideMenu = openDisclosure.contains(document.activeElement);
+      closeDisclosures();
+      if (focusInsideMenu) openDisclosure.querySelector("summary")?.focus();
+    } else if (nav?.hasAttribute("data-open")) {
+      setMobileMenu(false);
+      if (nav.contains(document.activeElement)) menuToggle?.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !nav?.contains(event.target)) {
+      setMobileMenu(false);
+    }
+  });
+
+  desktop.addEventListener("change", () => setMobileMenu(false));
+</script>

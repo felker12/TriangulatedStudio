@@ -8,6 +8,10 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.triangulatedstudio.com",
+  redirects: {
+    "/projects": "/portfolio",
+    "/projects/[slug]": "/portfolio/[slug]",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

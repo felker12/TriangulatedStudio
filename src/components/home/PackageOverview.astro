@@ -1,0 +1,19 @@
+---
+import Section from "@components/ui/Section.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+import LinkButton from "@components/ui/LinkButton.astro";
+import { websitePackages } from "@data/services/packages";
+---
+<Section id="packages-overview" labelledBy="packages-overview-title">
+  <SectionHeader id="packages-overview-title" eyebrow="Website packages" title="A starting point" muted="for the right scope." description="Foundation, Business and Custom Website packages help frame the conversation. Your quote reflects the content, complexity, integrations and functionality your business needs." />
+  <div class="mt-12 grid border-l border-t border-border/60 lg:grid-cols-3">
+    {websitePackages.map((item) => (
+      <article class="flex flex-col border-b border-r border-border/60 p-7 sm:p-8">
+        <h3 class="font-display text-2xl font-medium">{item.name}</h3>
+        <p class="mt-4 flex-1 leading-7 text-text-muted">{item.description}</p>
+        <LinkButton href={item.href} label={`Ask about ${item.name}`} />
+      </article>
+    ))}
+  </div>
+  <LinkButton href="/services#website-packages" label="Compare website packages" />
+</Section>

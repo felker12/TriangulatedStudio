@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 import LinkButton from "@components/ui/LinkButton.astro";
 import logoMark from "@assets/Logo_NoBackground.png";
 
+import { services } from "@data/services/services";
 const currentYear = new Date().getFullYear();
 
 const primaryLinks = [
@@ -28,26 +29,16 @@ const primaryLinks = [
     href: "/contact",
     label: "Contact",
   },
+  {
+    href: "/service-areas",
+    label: "Service Areas",
+  },
 ];
 
-const serviceLinks = [
-  {
-    href: "/services#website-packages",
-    label: "Website packages",
-  },
-  {
-    href: "/services#custom-development",
-    label: "Custom software",
-  },
-  {
-    href: "/services#additional-services",
-    label: "Flexible additions",
-  },
-  {
-    href: "/services#ongoing-support",
-    label: "Ongoing support",
-  },
-];
+const serviceLinks = services.map((service) => ({
+  href: `/services/${service.slug}`,
+  label: service.title,
+}));
 ---
 
 <footer class="border-t border-border/60 bg-midnight/55 px-5">
@@ -109,12 +100,12 @@ const serviceLinks = [
         </a>
 
         <p class="mt-7 max-w-lg leading-7 text-text-muted">
-          An independent digital studio creating thoughtful websites,
+          Based in Crawfordsville, Indiana. An independent studio creating custom websites,
           purpose-built software, and maintainable digital systems for growing
           businesses.
         </p>
 
-        <LinkButton href="/contact" label="Start a conversation" />
+        <LinkButton href="/contact?type=quote" label="Request a Free Quote" />
       </div>
 
       <!-- Navigation -->

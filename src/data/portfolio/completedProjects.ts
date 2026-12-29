@@ -62,12 +62,23 @@ export const completedProjects: CompletedProject[] = projectDetails.map(
   }),
 );
 
-export const featuredCompletedProjects = completedProjects.filter(
-  (project) => project.featured,
-);
+const featuredBusinessOrder = [
+  "quality-landscape-and-leisure",
+  "southard-homes",
+  "monarch-media",
+];
+
+export const featuredCompletedProjects = featuredBusinessOrder.flatMap((slug) => {
+  const project = completedProjects.find((item) => item.slug === slug);
+  return project ? [project] : [];
+});
 
 export const professionalProjects = completedProjects.filter(
-  (project) => project.section === "professional",
+  (project) => project.section === "professional" && project.type === "employment",
+);
+
+export const independentWebsiteProjects = completedProjects.filter(
+  (project) => project.section === "professional" && project.type !== "employment",
 );
 
 export const engineeringProjects = completedProjects.filter(

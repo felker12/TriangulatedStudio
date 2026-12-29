@@ -5,6 +5,7 @@ import Layout from "@layouts/Layout.astro";
 import Section from "@components/ui/Section.astro";
 import Eyebrow from "@components/ui/Eyebrow.astro";
 import ContactForm from "@components/contact/ContactForm.astro";
+import LinkButton from "@components/ui/LinkButton.astro";
 
 const siteUrl = new URL("/", Astro.site).href;
 const contactUrl = new URL("/contact", Astro.site).href;
@@ -30,8 +31,8 @@ const contactSchema = {
 ---
 
 <Layout
-  title="Contact Triangulated Studio"
-  description="Contact Triangulated Studio in Terre Haute to discuss a new website, custom software project, brand identity, digital design, or ongoing website support."
+  title="Request a Free Website Quote or Review"
+  description="Contact Triangulated Studio in Crawfordsville, Indiana for a free website quote, website review, redesign, hosting, maintenance, or custom software inquiry."
   schema={contactSchema}
 >
   <Section
@@ -53,14 +54,25 @@ const contactSchema = {
                  leading-[0.98] tracking-[-0.045em] text-text
                  sm:text-6xl lg:text-7xl"
         >
-          Let's connect{" "}
-          <span class="text-text-muted">the first point.</span>
+          Tell us what your{" "}
+          <span class="text-text-muted">business needs.</span>
         </h1>
 
         <p class="mt-7 max-w-lg text-lg leading-8 text-text-muted">
-          Share what you are building, where the project currently stands, and
-          what a successful outcome would look like.
+          Request a free quote, ask for a high-level website review, or discuss
+          support for your existing website. You do not need a finished brief to
+          start the conversation.
         </p>
+
+        <p class="mt-5 max-w-lg leading-7 text-text-muted">
+          Based in Crawfordsville, Indiana, the studio welcomes local and remote
+          projects. Phone calls, video meetings, and local in-person meetings can
+          be arranged after your inquiry. Evening and weekend appointments are
+          available by arrangement. A limited number of projects are accepted at
+          one time; scope and availability are confirmed before work begins.
+        </p>
+
+        <div class="lg:hidden"><LinkButton href="#contact-form" label="Go to the inquiry form" variant="primary" /></div>
 
         <div class="mt-12 border-t border-border/60 pt-8">
           <p

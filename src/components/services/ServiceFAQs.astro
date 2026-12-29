@@ -1,0 +1,20 @@
+---
+import Section from "@components/ui/Section.astro";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+interface Props {
+  faqs: { question: string; answer: string }[];
+  id?: string;
+}
+const { faqs, id = "service-faqs" } = Astro.props;
+---
+<Section id={id} labelledBy={`${id}-title`} background="midnight" borderTop>
+  <SectionHeader id={`${id}-title`} eyebrow="Questions, answered" title="A few useful details." />
+  <div class="mt-10 max-w-4xl divide-y divide-border border-y border-border">
+    {faqs.map((faq) => (
+      <details class="group py-1">
+        <summary class="cursor-pointer py-5 pr-3 font-display text-lg font-medium text-text marker:text-cyan">{faq.question}</summary>
+        <p class="max-w-3xl pb-6 leading-7 text-text-muted">{faq.answer}</p>
+      </details>
+    ))}
+  </div>
+</Section>

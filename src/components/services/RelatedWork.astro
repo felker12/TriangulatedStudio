@@ -2,23 +2,16 @@
 import Section from "@components/ui/Section.astro";
 import SectionHeader from "@components/ui/SectionHeader.astro";
 
-import { completedProjects } from "@data/portfolio/completedProjects";
-import { servicePackages } from "@data/services/packages";
+import { projectDetails } from "@data/projects/details";
 
-const websiteProjects = completedProjects.filter(
+const websiteProjects = projectDetails.filter(
   (project) => project.packageId !== "custom-development",
 );
 
-const developmentProjects = completedProjects.filter(
+const developmentProjects = projectDetails.filter(
   (project) => project.packageId === "custom-development",
 );
 
-function getPackageName(packageId: string): string {
-  return (
-    servicePackages.find((servicePackage) => servicePackage.id === packageId)
-      ?.name ?? "Custom project"
-  );
-}
 ---
 
 <Section
@@ -32,7 +25,7 @@ function getPackageName(packageId: string): string {
     eyebrow="Related work"
     title="See the approach"
     muted="in real projects."
-    description="Selected website and software projects connected to the services offered by Triangulated Studio."
+    description="Business websites completed through employment, independently built websites, and engineering projects. Each example retains its original role, attribution, and current status."
     maxWidth="max-w-3xl"
   />
 
@@ -74,8 +67,10 @@ function getPackageName(packageId: string): string {
                 </p>
 
                 <p class="mt-1 text-sm leading-6 text-text-muted">
-                  {getPackageName(project.packageId)}
+                  {project.category}
                 </p>
+                {project.status && <p class="mt-2 font-mono text-xs text-cyan">{project.status}</p>}
+                <p class="mt-2 text-sm leading-6 text-text-muted">{project.attribution}</p>
               </div>
 
               <span
@@ -130,6 +125,8 @@ function getPackageName(packageId: string): string {
                 <p class="mt-1 text-sm leading-6 text-text-muted">
                   {project.category}
                 </p>
+                {project.status && <p class="mt-2 font-mono text-xs text-cyan">{project.status}</p>}
+                <p class="mt-2 text-sm leading-6 text-text-muted">{project.attribution}</p>
               </div>
 
               <span

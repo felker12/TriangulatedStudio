@@ -1,0 +1,40 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@components/ui/Section.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import LinkButton from "@components/ui/LinkButton.astro";
+import { services } from "@data/services/services";
+const regions = ["Lafayette and West Lafayette", "Lebanon and Frankfort", "Greencastle and Danville", "Brownsburg and western Indianapolis"];
+const schema = { "@type": "BreadcrumbList", itemListElement: [
+  {"@type":"ListItem",position:1,name:"Home",item:new URL("/", Astro.site).href},
+  {"@type":"ListItem",position:2,name:"Service Areas",item:new URL("/service-areas", Astro.site).href}
+] };
+---
+<Layout title="Crawfordsville & West-Central Indiana Service Areas" description="Local website development in Crawfordsville and Montgomery County, regional meetings by appointment, and remote collaboration for businesses elsewhere." schema={schema}>
+  <Section labelledBy="area-title">
+    <Eyebrow text="Crawfordsville, Indiana" />
+    <h1 id="area-title" class="max-w-4xl font-display text-4xl font-medium tracking-tight sm:text-6xl lg:text-7xl">A local developer.<span class="text-text-muted"> A practical connection.</span></h1>
+    <p class="mt-7 max-w-2xl text-lg leading-8 text-text-muted">Triangulated Studio is based in Crawfordsville and serves small businesses across Montgomery County. Work directly with the developer building your website, with a clear scope and a familiar point of contact after launch.</p>
+    <LinkButton href="/contact?type=quote" label="Request a Free Quote" variant="primary" />
+  </Section>
+  <Section background="midnight" borderTop labelledBy="meetings-title">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 id="meetings-title" class="font-display text-3xl sm:text-4xl">Meet locally, by appointment.</h2>
+        <p class="mt-6 leading-7 text-text-muted">A conversation about your customers, services and current website can help establish the right starting point. Local in-person meetings are available by appointment. Evening and weekend appointments can be arranged around mutual availability.</p>
+        <p class="mt-5 leading-7 text-text-muted">Regional project meetings may be available in surrounding west-central Indiana communities, generally within about an hour of Crawfordsville. Travel is discussed for each project; availability and travel time vary.</p>
+        <ul class="mt-6 space-y-3 text-text-muted">{regions.map(region => <li class="border-b border-border pb-3">{region}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl">Remote projects are welcome.</h2>
+        <p class="mt-6 leading-7 text-text-muted">You do not need to be nearby to work with the studio. Discovery, design reviews and launch planning can all happen through email, phone calls or video meetings, with written next steps to keep the work clear.</p>
+        <p class="mt-5 leading-7 text-text-muted">Start with the contact form and share your business location and project goals. The studio accepts a limited number of simultaneous projects and confirms scope and scheduling before work begins.</p>
+        <LinkButton href="/contact" label="Discuss meeting options" />
+      </div>
+    </div>
+  </Section>
+  <Section labelledBy="local-services-title">
+    <h2 id="local-services-title" class="font-display text-3xl sm:text-4xl">Website help that fits your business.</h2>
+    <div class="mt-8 divide-y divide-border">{services.map(service => <a href={`/services/${service.slug}`} class="block py-6"><h3 class="text-xl text-cyan">{service.title} →</h3><p class="mt-2 max-w-2xl leading-7 text-text-muted">{service.description}</p></a>)}</div>
+  </Section>
+</Layout>
